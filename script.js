@@ -2,7 +2,7 @@ const MEDIA = Object.freeze({
   heroVideo: encodeURI("./pluuuh.mp4"),
   giftVideo: encodeURI("./эдик.mp4"),
   trackAudio: encodeURI("./новогодний дрипчик.mp3"),
-  epicAudio: encodeURI("./эпик.mp3"),
+  epicAudio: encodeURI("./новыйэдик.mp3"),
   cover: encodeURI("./brother_merry_christmas.png"),
   bannerImage: encodeURI("./Слой 666.png"),
   snowflake: encodeURI("./трол.png"),
