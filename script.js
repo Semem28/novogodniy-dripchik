@@ -108,15 +108,17 @@ const MEDIA = Object.freeze({
   }
 
   async function unlockHeroAudio() {
-    if (!state.heroMutedByPolicy || !state.soundIntent || state.stage !== "hero") return;
+    if (!state.soundIntent || state.stage !== "hero") return;
     ui.heroVideo.muted = false;
-    const promise = ui.heroVideo.play();
     try {
+      const promise = ui.heroVideo.play();
       if (promise && typeof promise.then === "function") await promise;
       state.heroMutedByPolicy = false;
       updateSoundUI(true, false);
     } catch (_) {
       ui.heroVideo.muted = true;
+      state.heroMutedByPolicy = true;
+      updateSoundUI(false, true);
     }
   }
 
@@ -136,8 +138,9 @@ const MEDIA = Object.freeze({
     }
   }
 
-  function handleFirstGesture() {
+  function handleFirstGesture(event) {
     if (state.giftOpen) return;
+    if (event && event.target instanceof Element && event.target.closest("#soundToggle")) return;
     primeAudioContext();
     if (state.stage === "hero" && state.heroMutedByPolicy && state.soundIntent) {
       void unlockHeroAudio();
@@ -924,7 +927,6 @@ const MEDIA = Object.freeze({
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && state.timerStatus === "running") tickCountdown();
     });
-    ui.soundToggle.addEventListener("click", () => { if (state.heroMutedByPolicy) { state.soundIntent = true; } });
   }
 
   function init() {
