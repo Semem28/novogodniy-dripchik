@@ -58,14 +58,19 @@
       </svg>
     </button>
 
-    <button class="sound-toggle" id="soundToggle" type="button" aria-label="Включить звук" aria-pressed="false" title="Звук">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="sound-toggle__speaker" d="M4.5 9.2h3.2L12 5.7c.5-.4 1.2 0 1.2.6v11.4c0 .6-.7 1-1.2.6l-4.3-3.5H4.5c-.4 0-.8-.3-.8-.8V10c0-.5.4-.8.8-.8Z"/>
-        <path class="sound-toggle__wave sound-toggle__wave--short" d="M16 9.1c.9.8 1.4 1.7 1.4 2.9s-.5 2.1-1.4 2.9"/>
-        <path class="sound-toggle__wave sound-toggle__wave--long" d="M18.5 6.8c1.5 1.4 2.3 3.1 2.3 5.2s-.8 3.8-2.3 5.2"/>
-        <path class="sound-toggle__slash" d="M4.5 4.5 19.5 19.5"/>
-      </svg>
-    </button>
+    <div class="sound-control">
+      <div class="master-volume">
+        <input class="range master-volume__range" id="masterVolume" type="range" min="0" max="100" value="86" step="1" aria-label="Общая громкость" title="Громкость">
+      </div>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Включить звук" aria-pressed="false" title="Звук">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="sound-toggle__speaker" d="M4.5 9.2h3.2L12 5.7c.5-.4 1.2 0 1.2.6v11.4c0 .6-.7 1-1.2.6l-4.3-3.5H4.5c-.4 0-.8-.3-.8-.8V10c0-.5.4-.8.8-.8Z"/>
+          <path class="sound-toggle__wave sound-toggle__wave--short" d="M16 9.1c.9.8 1.4 1.7 1.4 2.9s-.5 2.1-1.4 2.9"/>
+          <path class="sound-toggle__wave sound-toggle__wave--long" d="M18.5 6.8c1.5 1.4 2.3 3.1 2.3 5.2s-.8 3.8-2.3 5.2"/>
+          <path class="sound-toggle__slash" d="M4.5 4.5 19.5 19.5"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -112,7 +117,7 @@
             <div class="music-player__art">
               <div class="music-player__cover-shell" id="coverShell">
                 <div class="music-player__fallback" aria-hidden="true"><span>НД</span></div>
-                <img class="music-player__cover" id="coverImage" alt="Обложка трека: портрет в меховой шапке-ушанке" draggable="false">
+                <img class="music-player__cover" id="coverImage" alt="Обложка трека: новогодний мем с двумя друзьями" draggable="false">
                 <span class="music-player__cover-glint" aria-hidden="true"></span>
               </div>
             </div>
@@ -139,6 +144,10 @@
               </div>
             </div>
           </article>
+          <button class="banner-reopen" id="bannerReopen" type="button" hidden>
+            <span class="banner-reopen__icon" aria-hidden="true">✦</span>
+            Открыть финальный баннер
+          </button>
         </div>
       </div>
     </section>
@@ -157,7 +166,21 @@
     </div>
   </div>
 
+  <div class="finale-banner" id="finaleBanner" aria-hidden="true">
+    <div class="finale-banner__backdrop" data-banner-close></div>
+    <div class="finale-banner__dialog" role="dialog" aria-modal="true" aria-labelledby="finaleBannerTitle">
+      <button class="finale-banner__close" type="button" data-banner-close aria-label="Закрыть финальный баннер">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <h2 class="sr-only" id="finaleBannerTitle">Финальный новогодний баннер</h2>
+      <div class="finale-banner__frame">
+        <img class="finale-banner__image" id="finaleBannerImage" alt="Секретный финальный новогодний баннер" draggable="false">
+      </div>
+    </div>
+  </div>
+
   <audio id="trackAudio" preload="metadata"></audio>
+  <audio id="epicAudio" preload="auto" loop></audio>
   <noscript><div class="noscript">Для таймера, подарка и музыкального плеера включи JavaScript.</div></noscript>
 </body>
 </html>
