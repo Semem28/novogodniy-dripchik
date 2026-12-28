@@ -475,8 +475,9 @@ const MEDIA = Object.freeze({
     state.enteredTimer = true;
     state.stage = "timer";
     ui.event.classList.add("is-engaged");
-    ui.heroVideo.pause();
     ui.heroVideo.muted = true;
+    const heroPromise = ui.heroVideo.play();
+    if (heroPromise && typeof heroPromise.catch === "function") heroPromise.catch(() => {});
     state.heroMutedByPolicy = false;
     state.timerStatus = "running";
     state.timerDeadline = Date.now() + state.timerRemaining;
@@ -659,13 +660,19 @@ const MEDIA = Object.freeze({
         const promise = ui.trackAudio.play();
         if (promise && typeof promise.catch === "function") promise.catch(() => {});
       }
-      if (restore.heroWasPlaying && state.stage === "hero") {
-        ui.heroVideo.muted = restore.heroMuted;
-        const promise = ui.heroVideo.play();
-        if (promise && typeof promise.catch === "function") promise.catch(() => {});
-        if (restore.heroMuted) {
-          state.heroMutedByPolicy = true;
-          updateSoundUI(false, true);
+      if (restore.heroWasPlaying) {
+        if (state.stage === "hero") {
+          ui.heroVideo.muted = restore.heroMuted;
+          const promise = ui.heroVideo.play();
+          if (promise && typeof promise.catch === "function") promise.catch(() => {});
+          if (restore.heroMuted) {
+            state.heroMutedByPolicy = true;
+            updateSoundUI(false, true);
+          }
+        } else {
+          ui.heroVideo.muted = true;
+          const promise = ui.heroVideo.play();
+          if (promise && typeof promise.catch === "function") promise.catch(() => {});
         }
       }
       if (state.stage === "player") updateSoundUI(!ui.trackAudio.muted, false);
