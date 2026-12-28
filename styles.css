@@ -167,7 +167,7 @@ button { color: inherit; }
 @media (max-width: 760px) {
   .hero { padding: 74px 14px 72px; }
   .hero__video { max-width: 94vw; max-height: 45svh; }
-  .hero__title { font-size: clamp(2.45rem, 12vw, 3.5rem); }
+  .hero__title { font-size: clamp(1.9rem, 10vw, 3.5rem); }
   .hero__subtitle { font-size: clamp(1.95rem, 9.5vw, 2.75rem); }
   .scroll-cue { width: 44px; height: 72px; bottom: 15px; }
   .scroll-cue--left { left: 8px; }
