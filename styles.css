@@ -60,6 +60,7 @@ button { color: inherit; }
 .hero__copy::before { content: ""; position: absolute; z-index: -1; inset: -32px -48px; border-radius: 999px; background: radial-gradient(ellipse at center, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .6) 45%, transparent 74%); filter: blur(8px); pointer-events: none; }
 .hero__title { margin: 0; font-family: var(--display); font-size: clamp(2.72rem, 6.8vw, 5.35rem); font-weight: 900; line-height: .84; letter-spacing: -.025em; text-transform: uppercase; white-space: nowrap; }
 .hero__subtitle { margin: clamp(10px, 1.5vh, 16px) 0 0; font-family: var(--display); font-size: clamp(2.05rem, 5.25vw, 4.15rem); font-weight: 900; line-height: .84; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; }
+.hero__subtitle::after { content: "..."; }
 .scroll-cue { position: absolute; z-index: 4; bottom: clamp(16px, 3.7vh, 38px); width: 52px; height: 94px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .scroll-cue--left { left: clamp(12px, 4vw, 62px); }
 .scroll-cue--right { right: clamp(12px, 4vw, 62px); }
