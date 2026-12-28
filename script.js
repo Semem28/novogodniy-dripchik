@@ -8,7 +8,7 @@ const MEDIA = Object.freeze({
 (function () {
   "use strict";
 
-  const TIMER_DURATION_MS = 15 * 60 * 1000;
+  const TIMER_DURATION_MS = 5 * 60 * 1000;
   const BEAT = 60 / 84;
   const MOTIF = [293.66, 349.23, 440, 523.25, 440, 349.23, 329.63, 293.66];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
