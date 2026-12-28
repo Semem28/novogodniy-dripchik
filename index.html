@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="С Новым годом! Распакуй подарок, дождись премьеры и послушай трек «Новогодний дрипчик».">
+  <title>Merry Christmas — coming soon</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#event">Перейти к таймеру</a>
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" aria-label="Быстрые действия">
+    <button class="gift-button" id="giftButton" type="button" aria-label="Открыть новогодний подарок" aria-haspopup="dialog" aria-controls="giftModal" aria-expanded="false">
+      <span class="gift-button__ring" aria-hidden="true"></span>
+      <svg class="gift-button__art" viewBox="0 0 88 88" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="giftBox" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff4b55"/><stop offset=".55" stop-color="#e6222e"/><stop offset="1" stop-color="#ae0f1b"/>
+          </linearGradient>
+          <linearGradient id="giftLid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff6370"/><stop offset="1" stop-color="#cf1423"/>
+          </linearGradient>
+          <linearGradient id="giftGreen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#39b97d"/><stop offset="1" stop-color="#08784a"/>
+          </linearGradient>
+          <linearGradient id="giftGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe38a"/><stop offset=".45" stop-color="#f5bd3f"/><stop offset="1" stop-color="#c88a16"/>
+          </linearGradient>
+          <filter id="giftShadow" x="-40%" y="-40%" width="180%" height="200%">
+            <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#381018" flood-opacity=".25"/>
+          </filter>
+        </defs>
+        <ellipse class="gift-button__shadow" cx="44" cy="79" rx="27" ry="5.5" fill="#1c1114" opacity=".16"/>
+        <g class="gift-button__body" filter="url(#giftShadow)">
+          <rect x="16" y="34" width="56" height="43" rx="7" fill="url(#giftBox)"/>
+          <path d="M21 34h46a5 5 0 0 1 5 5v1H16v-1a5 5 0 0 1 5-5Z" fill="#fff" opacity=".13"/>
+          <rect x="40" y="34" width="8" height="43" fill="url(#giftGold)"/>
+          <path d="M23 69c8-3 11-10 15-16M65 68c-8-1-12-6-17-11" fill="none" stroke="#ff9ca4" stroke-width="2.2" stroke-linecap="round" opacity=".48"/>
+          <circle cx="27" cy="51" r="2.1" fill="#ffd478" opacity=".9"/><circle cx="61" cy="61" r="1.8" fill="#ffd478" opacity=".85"/><circle cx="55" cy="43" r="1.5" fill="#fff" opacity=".65"/>
+        </g>
+        <g class="gift-button__lid">
+          <rect x="11" y="24" width="66" height="16" rx="5.5" fill="url(#giftLid)" filter="url(#giftShadow)"/>
+          <path d="M16 24h56a5 5 0 0 1 5 5v1H11v-1a5 5 0 0 1 5-5Z" fill="#fff" opacity=".18"/>
+          <rect x="40" y="24" width="8" height="16" fill="url(#giftGold)"/>
+          <g class="gift-button__bow">
+            <path d="M43 25C33 24 24 20 23 13c-1-6 7-8 11-2 3 4 7 9 10 14Z" fill="url(#giftGreen)" stroke="#08784a" stroke-width="1.2"/>
+            <path d="M45 25c10-1 19-5 20-12 1-6-7-8-11-2-3 4-7 9-10 14Z" fill="url(#giftGreen)" stroke="#08784a" stroke-width="1.2"/>
+            <path d="M44 24c-6-2-12-4-17-8M45 24c6-2 12-4 17-8" fill="none" stroke="#a8efca" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+            <circle cx="44.2" cy="24.5" r="5.2" fill="url(#giftGold)" stroke="#bd8015" stroke-width="1.2"/>
+            <circle cx="42.7" cy="22.8" r="1.7" fill="#fff6c7" opacity=".85"/>
+          </g>
+        </g>
+      </svg>
+    </button>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-label="Включить звук" aria-pressed="false" title="Звук">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="sound-toggle__speaker" d="M4.5 9.2h3.2L12 5.7c.5-.4 1.2 0 1.2.6v11.4c0 .6-.7 1-1.2.6l-4.3-3.5H4.5c-.4 0-.8-.3-.8-.8V10c0-.5.4-.8.8-.8Z"/>
+        <path class="sound-toggle__wave sound-toggle__wave--short" d="M16 9.1c.9.8 1.4 1.7 1.4 2.9s-.5 2.1-1.4 2.9"/>
+        <path class="sound-toggle__wave sound-toggle__wave--long" d="M18.5 6.8c1.5 1.4 2.3 3.1 2.3 5.2s-.8 3.8-2.3 5.2"/>
+        <path class="sound-toggle__slash" d="M4.5 4.5 19.5 19.5"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero__stage">
+        <div class="hero__media">
+          <video class="hero__video" id="heroVideo" autoplay loop playsinline webkit-playsinline preload="auto" aria-label="Скелеты танцуют вокруг новогодней ёлки"></video>
+        </div>
+        <div class="hero__copy">
+          <h1 class="hero__title" id="heroTitle">Merry Christmas</h1>
+          <p class="hero__subtitle">coming</p>
+        </div>
+      </div>
+      <button class="scroll-cue scroll-cue--left" type="button" data-scroll-event aria-label="Прокрутить ко второму экрану">
+        <svg class="scroll-cue__arrow" viewBox="0 0 42 96" aria-hidden="true"><path d="M21 2c-2 24 1 56 0 86M7 73c5 7 10 13 14 18 5-6 9-12 14-18"/></svg>
+      </button>
+      <button class="scroll-cue scroll-cue--right" type="button" data-scroll-event aria-label="Прокрутить ко второму экрану">
+        <svg class="scroll-cue__arrow" viewBox="0 0 42 96" aria-hidden="true"><path d="M21 2c-2 24 1 56 0 86M7 73c5 7 10 13 14 18 5-6 9-12 14-18"/></svg>
+      </button>
+    </section>
+
+    <section class="event" id="event" aria-label="Таймер премьеры и музыкальный плеер">
+      <div class="event__content">
+        <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Обратный отсчёт до премьеры">
+          <div class="countdown__eyebrow" aria-hidden="true">
+            <span class="color-dot color-dot--red"></span><span>До премьеры</span><span class="color-dot color-dot--green"></span>
+          </div>
+          <div class="countdown__time" aria-hidden="true">
+            <span class="countdown__digits" id="timerMinutes">15</span><span class="countdown__colon">:</span><span class="countdown__digits" id="timerSeconds">00</span>
+          </div>
+          <div class="countdown__progress" aria-hidden="true"><span id="timerProgress"></span></div>
+          <p class="countdown__caption">Тишина перед премьерой</p>
+          <p class="timer-audio-hint" id="audioHint" hidden>Нажми на значок звука в углу, чтобы включить атмосферу</p>
+        </div>
+
+        <div class="player-wrap" id="playerWrap" hidden>
+          <div class="player-wrap__halo" aria-hidden="true"></div>
+          <div class="player-wrap__intro">
+            <p class="player-wrap__headline">С Новым годом!</p>
+            <p class="player-wrap__subheading">Премьера новогоднего альбома</p>
+          </div>
+          <article class="music-player" id="musicPlayer" aria-labelledby="trackTitle">
+            <div class="music-player__shine" aria-hidden="true"></div>
+            <div class="music-player__art">
+              <div class="music-player__cover-shell" id="coverShell">
+                <div class="music-player__fallback" aria-hidden="true"><span>НД</span></div>
+                <img class="music-player__cover" id="coverImage" alt="Обложка трека: портрет в меховой шапке-ушанке" draggable="false">
+                <span class="music-player__cover-glint" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="music-player__body">
+              <div class="music-player__topline"><p class="music-player__kicker">Новогодний релиз</p><span class="music-player__year">2026</span></div>
+              <h2 class="music-player__title" id="trackTitle">Новогодний дрипчик</h2>
+              <p class="music-player__meta">Подарок для друзей</p>
+              <div class="music-player__status" aria-live="polite">
+                <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="playStateLabel">Нажми Play</span>
+              </div>
+              <div class="music-player__scrubber">
+                <input class="range" id="progressBar" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция трека" disabled>
+                <div class="music-player__times"><span id="currentTime">0:00</span><span id="durationTime">0:00</span></div>
+              </div>
+              <div class="music-player__controls">
+                <button class="play-button" id="playButton" type="button" aria-label="Воспроизвести трек «Новогодний дрипчик»" data-playing="false">
+                  <svg class="play-button__icon play-button__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 5.8c0-.9 1-1.6 1.8-1.1l9 6.2c.7.5.7 1.6 0 2.1l-9 6.2c-.8.5-1.8-.1-1.8-1.1V5.8Z"/></svg>
+                  <svg class="play-button__icon play-button__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.2" height="14" rx="1.4"/></svg>
+                </button>
+                <div class="volume-control">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.7 9.5h3l3.5-2.9c.5-.4 1.2 0 1.2.6v9.6c0 .6-.7 1-1.2.6l-3.5-2.9h-3c-.4 0-.7-.3-.7-.7v-3.6c0-.4.3-.7.7-.7Z"/><path d="M16 9.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.8-1.5 2.6"/><path d="M18.3 7.2c1.5 1.4 2.2 3 2.2 4.8s-.7 3.5-2.2 4.9"/></svg>
+                  <input class="range range--volume" id="volumeBar" type="range" min="0" max="100" value="86" step="1" aria-label="Громкость">
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="giftModal" aria-hidden="true">
+    <div class="modal__backdrop" data-gift-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="giftModalLabel">
+      <h2 class="sr-only" id="giftModalLabel">Новогодний видео-подарок</h2>
+      <button class="modal__close" type="button" data-gift-close aria-label="Закрыть видео">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__video-shell">
+        <video class="modal__video" id="giftVideo" controls playsinline webkit-playsinline preload="metadata" aria-label="Видео-подарок друзьям"></video>
+      </div>
+    </div>
+  </div>
+
+  <audio id="trackAudio" preload="metadata"></audio>
+  <noscript><div class="noscript">Для таймера, подарка и музыкального плеера включи JavaScript.</div></noscript>
+</body>
+</html>
